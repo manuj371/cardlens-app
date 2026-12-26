@@ -4,6 +4,25 @@ CardLens reads credit card statement PDFs on your Android phone and shows your s
 
 **[Download the latest release](../../releases/latest)**
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><img src="screenshots/1-home.jpg" alt="Home: all cards in one month view"></td>
+    <td width="25%" valign="top"><img src="screenshots/2-rewards-summary.jpg" alt="Rewards: received and expected"></td>
+    <td width="25%" valign="top"><img src="screenshots/3-cards.jpg" alt="Cards: due date and amount of each card"></td>
+    <td width="25%" valign="top"><img src="screenshots/4-which-card.jpg" alt="Which card to use before you pay"></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><img src="screenshots/5-reward-rules.jpg" alt="Rules: rates and caps from the bank's terms"></td>
+    <td width="25%" valign="top"><img src="screenshots/6-lounges.jpg" alt="Lounges: free visits left"></td>
+    <td width="25%" valign="top"><img src="screenshots/7-insights.jpg" alt="Insights: reward rate of each card"></td>
+    <td width="25%" valign="top"><img src="screenshots/8-search.jpg" alt="Search: any purchase and its reward"></td>
+  </tr>
+</table>
+
+These are design previews with made-up data, and the app looks almost the same. Some of the cards shown have reward rules but no built-in statement reader yet; see [Statements it reads](#statements-it-reads).
+
 ## Why trust it
 
 - **No internet permission.** The app can't connect to the internet, so it can't send your data anywhere. Files leave it only when you save one yourself, such as a backup.

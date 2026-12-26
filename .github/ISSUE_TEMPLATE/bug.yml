@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the app, a card rule or a parser pack is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a statement** or a screenshot of one. Never post a password, a real name, card digits or your transactions. Use made-up figures.
+  - type: input
+    id: version
+    attributes:
+      label: App version and Android version
+      placeholder: CardLens 1.0.0, Android 15
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Bank and card (no card digits)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not attached a statement and have removed all personal details
+          required: true

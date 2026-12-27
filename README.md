@@ -8,16 +8,28 @@ CardLens reads credit card statement PDFs on your Android phone and shows your s
 
 <table>
   <tr>
-    <td width="25%" valign="top"><img src="screenshots/1-home.jpg" alt="Home: all cards in one month view"></td>
-    <td width="25%" valign="top"><img src="screenshots/2-rewards-summary.jpg" alt="Rewards: received and expected"></td>
-    <td width="25%" valign="top"><img src="screenshots/3-cards.jpg" alt="Cards: due date and amount of each card"></td>
-    <td width="25%" valign="top"><img src="screenshots/4-which-card.jpg" alt="Which card to use before you pay"></td>
+    <td width="25%" valign="top"><img src="screenshots/01-add-card.jpg" alt="Add a card: pick yours, or bring your own"></td>
+    <td width="25%" valign="top"><img src="screenshots/02-type-it-in.jpg" alt="Type it in: add any card yourself"></td>
+    <td width="25%" valign="top"><img src="screenshots/03-card-fee-form.jpg" alt="Card fee: pre-filled for 44 cards"></td>
+    <td width="25%" valign="top"><img src="screenshots/04-cards.jpg" alt="Cards: due date and amount of each card"></td>
   </tr>
   <tr>
-    <td width="25%" valign="top"><img src="screenshots/5-reward-rules.jpg" alt="Rules: rates and caps from the bank's terms"></td>
-    <td width="25%" valign="top"><img src="screenshots/6-lounges.jpg" alt="Lounges: free visits left"></td>
-    <td width="25%" valign="top"><img src="screenshots/7-insights.jpg" alt="Insights: reward rate of each card"></td>
-    <td width="25%" valign="top"><img src="screenshots/8-search.jpg" alt="Search: any purchase and its reward"></td>
+    <td width="25%" valign="top"><img src="screenshots/05-card-options.jpg" alt="Tap a card: dues, rewards, lounges, fee and actions"></td>
+    <td width="25%" valign="top"><img src="screenshots/06-card-fees.jpg" alt="Renewal fee: spend waivers and worth keeping"></td>
+    <td width="25%" valign="top"><img src="screenshots/07-lounges.jpg" alt="Lounges: free visits left"></td>
+    <td width="25%" valign="top"><img src="screenshots/08-reward-rules.jpg" alt="Rules: rates and caps from the bank's terms"></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><img src="screenshots/09-home.jpg" alt="Home: all cards in one month view"></td>
+    <td width="25%" valign="top"><img src="screenshots/10-rewards-summary.jpg" alt="Rewards: received and expected"></td>
+    <td width="25%" valign="top"><img src="screenshots/11-rules-accuracy.jpg" alt="Accuracy: how well rules match your bank"></td>
+    <td width="25%" valign="top"><img src="screenshots/12-insights.jpg" alt="Insights: reward rate of each card"></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><img src="screenshots/13-search.jpg" alt="Search: any purchase and its reward"></td>
+    <td width="25%" valign="top"><img src="screenshots/14-tag-merchants.jpg" alt="Tag merchants: tag once, re-tag every month"></td>
+    <td width="25%" valign="top"><img src="screenshots/15-which-card.jpg" alt="Which card to use before you pay"></td>
+    <td width="25%" valign="top"><img src="screenshots/16-split-payment.jpg" alt="Split payment when a cap runs out"></td>
   </tr>
 </table>
 

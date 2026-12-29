@@ -53,8 +53,21 @@ Collect: base rate; higher rates by merchant, category, online or in store, netw
 - **version** is the day the terms were last checked, always `yyyy-MM-dd`. The app shows it as "As of …".
 - **card:** copy `parserId` and `product` exactly from the reference list. For any other card, `"parserId": null` and the product name as it is in the app.
 - **Points card:** `"currency": { "type": "points", "unit": "CashPoints", "rounding": "floor" }` and rates as `{ "unit": "pts", "pts": 5, "per": 100 }`. Rounding: `floor` (exact points rounded down), `round` (nearest), `block` (only full ₹100 or ₹150 blocks count).
-- **Money is in paise:** ₹1,200 is `120000`. Points caps use `"unit": "pts"` and plain points. Milestone `spend` and `bonus` are always paise.
+- **Money is in paise:** ₹1,200 is `120000`. Points caps use `"unit": "pts"` and plain points. Milestone `spend` is always paise, and so is `bonus` unless the milestone says `"unit": "pts"`.
 - **Milestone `"paidAs"`:** `"voucher"` (gift voucher or anything that comes outside the statement; it stays out of expected rewards) or `"statement"`. Always write it.
+- **Milestones**, one entry per step:
+  ```json
+  "milestones": [
+    { "id": "m1", "period": "cardYear", "spend": 40000000, "bonus": 10000, "unit": "pts", "paidAs": "statement", "exclude": ["fees"] },
+    { "id": "m2", "period": "quarter", "spend": 15000000, "bonus": 150000, "paidAs": "voucher" }
+  ]
+  ```
+  - **period:** `cycle`, `month`, `quarter`, `year` (calendar), or `cardYear` (12 months from the card's renewal month). **For every yearly milestone, find in the terms which year it is:** "anniversary", "membership year" or "from the card's opening date" is `cardYear`. Not said: `year`, and say so in `notes`. The renewal month is never in a pack: every owner sets their own in the app.
+  - **bonus** is what this step adds. "7,500 points at ₹8 lakh, 15,000 in all at ₹15 lakh" is two steps of 7,500.
+  - **unit:** `"pts"` when the bank pays the bonus in points or miles: `bonus` is then the plain number of points, worth what the owner's point is worth. Left out: paise.
+  - **exclude:** the categories that don't count towards this milestone. It replaces the version's `exclude` for it; left out, the version's list is used. When the terms name their own list, write it (the example leaves out only fees). See **What a spend leaves out** below.
+  - A milestone that is also a lounge offer (spend this, get a voucher or visits) has the same `exclude` in both files.
+  - A milestone on one kind of spend only (travel, online) can't be written. Say so in `notes` and leave it out.
 - **Which rule wins:** merchant, then category, then `"kind": "all"`; within each, the first in the list. A merchant rule with a reward beats `exclude`; a merchant rule at 0 blocks a merchant whose category earns.
 - **Cap period:** `cycle`, `month`, `quarter`, `year`. The app counts `day` and `txn` caps per cycle, so leave those out and explain them in `notes`. `after`: `base` or `none`. Rates that share a cap use the same `capId`.
 - **Optional on a rule:** `"channel": "online"` or `"offline"` (the app guesses it, see the reference), `"network": "RUPAY"`, `"minPerTxnPaise"`, and `except` with merchant names or `"cat:fuel"`.
@@ -83,12 +96,19 @@ Collect: base rate; higher rates by merchant, category, online or in store, netw
 - **where:** `domestic`, `international`, `both`, `railway`. One entry per allowance; keep its `id` for good, marked visits point to it.
 - **visits:** a number, or null for unlimited. **per:** `cycle` (statement), `month`, `quarter`, `half`, `year`; all but `cycle` are calendar periods.
 - **atMost:** a second limit, "at most 1 per quarter". Product pages often leave it out: **open the lounge terms PDF too**, and the terms linked from the page's footnotes.
-- **spend:** what must be spent, in paise. `over`: `cycle`, `month`, `quarter`, `half`, `last3` (the 3 full months before this one). `unlocks`: `next` (spend in one period opens the next) or `voucher` (each period's spend earns the visits, usable until the end of the next period). `exclude`: categories the bank doesn't count; none listed by the bank: leave it empty and say so in `notes`.
+- **spend:** what must be spent, in paise. `over`: `cycle`, `month`, `quarter`, `half`, `last3` (the 3 full months before this one). `unlocks`: `next` (spend in one period opens the next) or `voucher` (each period's spend earns the visits, usable until the end of the next period). `exclude`: categories the bank doesn't count in this spend (see **What a spend leaves out**).
 - **orElse:** only with `voucher`, when the owner may take something else instead: "₹1,000 gift voucher".
 - **pass:** only its name. Never ask for or write a pass number. **network:** when only one network has it.
 - **The app can't express** a year or quarter counted from the card's own start date, or a quarter of three statements. Say so and leave that allowance out; don't write a calendar period instead.
 - The bank doesn't say which kind of year: use the calendar one and say in `notes` that it is assumed.
 - Most banks changed lounge access in 2026: look for the newest notice.
+
+### What a spend leaves out
+For milestones and lounge spends alike:
+- Look it up in the clause about **that** milestone or lounge spend. Never copy it from the reward exclusions, unless the clause itself points to them.
+- The clause has its own list of categories: write that list.
+- It is **silent or unclear** about a category (only an EMI rule, "eligible spends" left undefined, "in addition to current exclusions"): keep the more careful list, so the app never says "Completed" too early, and say in `notes` what the bank doesn't say. With no earlier list to keep, take the version's `exclude` for a milestone; for a lounge spend, leave out only what a page names.
+- The bank counts EMI principal month by month: the app can't, so put `emi` in the list and say in `notes` that the bank's count can be higher.
 
 ## 5. Check it
 ```
@@ -114,6 +134,7 @@ Send the `.cardlens` files, and a table of each rate, cap, exclusion, milestone 
 Settings, **Packs**, **Install a pack…**, choose the file, read the review, **Install anyway** (it is not signed, which is expected). Or in **Add card** and **Edit card**: "Reward rules" and "Lounge access" each take their file, and Save installs it.
 
 Tell the user (app as of December 2026):
+- A milestone with `cardYear`, `unit` or `exclude` needs **CardLens 1.2.0** or newer: an older app refuses the pack. A card-year milestone counts only after the owner has chosen the card's renewal month in **Edit card**.
 - A card with **no rules yet** gets every version in the pack, from the pack's own dates, so past months are covered.
 - A card that **already has rules** gets only the **newest version**, **from the day it is installed**. Earlier statements keep the rules they had. To correct past months, edit the card's rules in the app and choose "All statements".
 - If the user edited the card's rules, the app asks first: "Use the pack's rules" or "Keep mine" (nothing is installed). **Off** and **Remove** bring back the rules from before the pack, never an earlier version of it; edits made after the install stay.

@@ -278,9 +278,19 @@ def check_rules(b, warn):
                 warn.append(f"{p}: cap '{cid}' is not used by any rate")
         for mi, m in enumerate(req(v, "milestones", "arr", p)):
             mp = f"{p}.milestones[{mi}]"
-            keys(m, {"id", "period", "spend", "bonus", "paidAs"}, mp)
+            keys(m, {"id", "period", "spend", "bonus", "paidAs", "unit", "exclude"}, mp)
             req(m, "id", "str", mp)
-            enum(m, "period", {"txn", "day", "cycle", "month", "quarter", "year"}, mp)
+            # R79: "cardYear" is for milestones only; "unit" and "exclude" are optional.
+            period = enum(m, "period", {"txn", "day", "cycle", "month", "quarter", "year", "cardYear"}, mp)
+            if enum(m, "unit", {"inr", "pts"}, mp, optional=True) == "pts" and not points:
+                warn.append(f"{mp}: a points bonus on a cashback card")
+            if m.get("exclude") is not None:
+                for k in strings(req(m, "exclude", "arr", mp), mp + ".exclude"):
+                    if k not in CATEGORIES and not k.startswith("c_"):
+                        fail(mp + ".exclude", f"'{k}' is not a CardLens category id")
+            notes = " ".join(str(n) for n in b.get("notes") or []).lower()
+            if period == "year" and "calendar year" not in notes and "which year" not in notes:
+                warn.append(f"{mp}: a 'year' is the calendar year: if the bank counts the card's year, use 'cardYear', otherwise say in notes which year it is")
             not_negative(req(m, "spend", "int", mp), mp + ".spend")
             not_negative(req(m, "bonus", "int", mp), mp + ".bonus")
             if enum(m, "paidAs", {"voucher", "statement"}, mp, optional=True) is None:

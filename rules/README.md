@@ -8,4 +8,6 @@ One `.cardlens` file per card: rates, caps, milestones and exclusions, with link
 
 The file name is the pack's id: `<id>.cardlens`, for example `rules.axis-ace.cardlens`.
 
+A pack with a card-year milestone, a bonus in points or a milestone's own exclusions needs **CardLens 1.2.0** or newer.
+
 **Do not attach a statement.**

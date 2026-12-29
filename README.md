@@ -1,6 +1,6 @@
 # CardLens
 
-CardLens reads credit card statement PDFs on your Android phone and shows your spends, expected rewards, lounge visits and what is left to spend for a free renewal. It needs Android 12 or later.
+CardLens reads credit card statement PDFs on your Android phone and shows your spends, expected rewards, lounge visits, and what is left to spend for the next milestone or a free renewal. It needs Android 12 or later.
 
 **[Download the latest release](../../releases/latest)**
 
@@ -41,7 +41,7 @@ These are design previews with made-up data, and the app looks almost the same. 
 - **Check that yourself.** With the Android SDK build tools, run this on the APK you downloaded. There is no `android.permission.INTERNET` in the list:
 
   ```bash
-  aapt2 dump permissions CardLens-1.1.0.apk
+  aapt2 dump permissions CardLens-1.2.0.apk
   ```
 
 - **Encrypted on the phone.** Your cards, statements and transactions are kept in an encrypted database (SQLCipher) whose key is protected by the Android Keystore. CardLens does not keep a copy of your statement PDFs. Backups are encrypted with a passphrase you choose.
@@ -54,7 +54,7 @@ These are design previews with made-up data, and the app looks almost the same. 
 2. Check its SHA-256 against the one on the release page. On a Mac:
 
    ```bash
-   shasum -a 256 CardLens-1.1.0.apk
+   shasum -a 256 CardLens-1.2.0.apk
    ```
 
 3. Open the APK on your phone and allow the install when Android asks.

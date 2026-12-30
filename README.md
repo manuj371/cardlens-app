@@ -29,7 +29,7 @@ CardLens reads credit card statement PDFs on your Android phone and shows your s
     <td width="25%" valign="top"><img src="screenshots/13-which-card.jpg" alt="Which card to use before you pay"></td>
     <td width="25%" valign="top"><img src="screenshots/14-split-payment.jpg" alt="Split payment when a cap runs out"></td>
     <td width="25%" valign="top"><img src="screenshots/15-parser-packs.jpg" alt="Packs: install parser and rule packs"></td>
-    <td width="25%" valign="top"><img src="screenshots/16-no-permissions.jpg" alt="App permissions: no permissions allowed"></td>
+    <td width="25%" valign="top"><img src="screenshots/16-no-permissions.jpg" alt="App permissions: no internet, SMS or storage access"></td>
   </tr>
 </table>
 
@@ -41,8 +41,10 @@ These are design previews with made-up data, and the app looks almost the same. 
 - **Check that yourself.** With the Android SDK build tools, run this on the APK you downloaded. There is no `android.permission.INTERNET` in the list:
 
   ```bash
-  aapt2 dump permissions CardLens-1.2.0.apk
+  aapt2 dump permissions CardLens-1.3.0.apk
   ```
+
+- **Notifications only if you want them.** The app asks to send notifications only when you turn on due date reminders.
 
 - **Encrypted on the phone.** Your cards, statements and transactions are kept in an encrypted database (SQLCipher) whose key is protected by the Android Keystore. CardLens does not keep a copy of your statement PDFs. Backups are encrypted with a passphrase you choose.
 - **Checksums.** Every release page gives the SHA-256 of its APK.
@@ -54,7 +56,7 @@ These are design previews with made-up data, and the app looks almost the same. 
 2. Check its SHA-256 against the one on the release page. On a Mac:
 
    ```bash
-   shasum -a 256 CardLens-1.2.0.apk
+   shasum -a 256 CardLens-1.3.0.apk
    ```
 
 3. Open the APK on your phone and allow the install when Android asks.

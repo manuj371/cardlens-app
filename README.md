@@ -41,7 +41,7 @@ These are design previews with made-up data, and the app looks almost the same. 
 - **Check that yourself.** With the Android SDK build tools, run this on the APK you downloaded. There is no `android.permission.INTERNET` in the list:
 
   ```bash
-  aapt2 dump permissions CardLens-1.3.0.apk
+  aapt2 dump permissions CardLens-1.3.1.apk
   ```
 
 - **Notifications only if you want them.** The app asks to send notifications only when you turn on due date reminders.
@@ -56,7 +56,7 @@ These are design previews with made-up data, and the app looks almost the same. 
 2. Check its SHA-256 against the one on the release page. On a Mac:
 
    ```bash
-   shasum -a 256 CardLens-1.3.0.apk
+   shasum -a 256 CardLens-1.3.1.apk
    ```
 
 3. Open the APK on your phone and allow the install when Android asks.
